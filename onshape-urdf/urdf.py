@@ -11,13 +11,16 @@ from onshape_robotics_toolkit.graph import KinematicGraph
 from onshape_robotics_toolkit.formats import URDFSerializer
 from onshape_robotics_toolkit.config import get_active_session, NameOverrideEntry
 
+# Set working directory to the directory of this script
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 # ================= CONFIGURATION =================
 name = "xarm5"
 url = "https://cad.onshape.com/documents/5667463391634972f7d83f62/w/003cefe8713627672858b4d1/e/87eb487e04ba69a471c0f114"
 
 # ROS 2 Package Name
 pkg_name = f"{name}_description"
-output_dir = pkg_name
+output_dir = f"output/{pkg_name}"
 
 # Default Color (RGBA)
 DEFAULT_COLOR = "0.8 0.8 0.8 1.0"
@@ -32,14 +35,14 @@ folders = [
     os.path.join(output_dir, "rviz"),
     os.path.join(output_dir, "doc")
 ]
-for folder in folders:
-    os.makedirs(folder, exist_ok=True)
-
 # Clear and set mesh directory
 mesh_dir = os.path.join(output_dir, "meshes")
 if os.path.exists(mesh_dir):
     shutil.rmtree(mesh_dir)
-os.makedirs(mesh_dir, exist_ok=True)
+
+# Create main folder and subfolders
+for folder in folders:
+    os.makedirs(folder, exist_ok=True)
 
 # Setup logging
 setup_file_logging(os.path.join(output_dir, f"{name}.log"), level="INFO")
@@ -277,3 +280,9 @@ graph.show(file_name=graph_img_path)
 LOGGER.info(f"Kinematic graph saved to: {graph_img_path}")
 
 LOGGER.info(f"ROS 2 Package '{pkg_name}' generated successfully!")
+
+# Cleanup: Remove the empty 'meshes' folder created by the toolkit's internal defaults
+# This folder is created automatically before the script can redirect output to the final location
+if os.path.exists("meshes") and not os.listdir("meshes"):
+    os.rmdir("meshes")
+    LOGGER.info("Cleaned up empty 'meshes' folder from project root.")

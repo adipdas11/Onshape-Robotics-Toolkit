@@ -23,9 +23,9 @@ robot:
   type: urdf
   fetch_mass_properties: true
 export:
-  file_path: xarm5_description/urdf/xarm5.urdf
+  file_path: output/xarm5_description/urdf/xarm5.urdf
   download_assets: true
-  mesh_dir: xarm5_description/meshes
+  mesh_dir: output/xarm5_description/meshes
 names:
   parts:
     base_link_1:

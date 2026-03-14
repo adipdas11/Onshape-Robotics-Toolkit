@@ -21,3 +21,6 @@ key.env
 # IDE files
 .vscode/
 .idea/
+
+# Output directory for generated ROS 2 descriptions
+onshape-urdf/output/
