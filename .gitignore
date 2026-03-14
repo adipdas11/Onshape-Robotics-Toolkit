@@ -1,0 +1,23 @@
+# Virtual Environment
+.venv/
+.python-version
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Environment variables (API Keys)
+key.env
+
+# Logs
+*.log
+
+# Generated robotics files (optional, but keep repo clean)
+# meshes/
+# *.urdf
+# *.xacro
+# xarm5_description/
+
+# IDE files
+.vscode/
+.idea/

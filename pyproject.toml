@@ -1,0 +1,9 @@
+[project]
+name = "onshape-robotics-toolkit-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "onshape-robotics-toolkit>=0.6.0",
+]
