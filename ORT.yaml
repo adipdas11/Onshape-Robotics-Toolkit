@@ -1,0 +1,79 @@
+client:
+  env: key.env
+  base_url: https://cad.onshape.com
+document:
+  url: https://cad.onshape.com/documents/5667463391634972f7d83f62/w/003cefe8713627672858b4d1/e/87eb487e04ba69a471c0f114
+  base_url: https://cad.onshape.com
+  did: 5667463391634972f7d83f62
+  wtype: w
+  wid: 003cefe8713627672858b4d1
+  eid: 87eb487e04ba69a471c0f114
+  name: xarm5
+assembly:
+  element_id: 87eb487e04ba69a471c0f114
+  configuration: default
+  log_response: true
+  with_meta_data: true
+cad:
+  max_depth: 0
+kinematics:
+  use_user_defined_root: true
+robot:
+  name: xarm5
+  type: urdf
+  fetch_mass_properties: true
+export:
+  file_path: xarm5_description\urdf\xarm5.urdf
+  download_assets: true
+  mesh_dir: xarm5_description\meshes
+names:
+  parts:
+    base_link_1:
+      original: base_link_1
+      name: base_link
+    link1_1:
+      original: link1_1
+      name: link1
+    link2_1:
+      original: link2_1
+      name: link2
+    link3_1:
+      original: link3_1
+      name: link3
+    link4_1:
+      original: link4_1
+      name: link4
+    link5_1:
+      original: link5_1
+      name: link5
+  mates:
+    joint1:
+      original: joint1
+      name: joint1
+      limits:
+        min: -6.283185307179586
+        max: 6.283185307179586
+    joint2:
+      original: joint2
+      name: joint2
+      limits:
+        min: -2.059488517353309
+        max: 2.0943951023931953
+    joint3:
+      original: joint3
+      name: joint3
+      limits:
+        min: -3.9269908169872414
+        max: 0.19198621771937624
+    joint4:
+      original: joint4
+      name: joint4
+      limits:
+        min: -1.6929693744344996
+        max: 3.141592653589793
+    joint5:
+      original: joint5
+      name: joint5
+      limits:
+        min: -6.283185307179586
+        max: 6.283185307179586
