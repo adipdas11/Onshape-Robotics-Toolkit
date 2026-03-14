@@ -45,7 +45,7 @@ os.makedirs(mesh_dir, exist_ok=True)
 setup_file_logging(os.path.join(output_dir, f"{name}.log"), level="INFO")
 setup_console_logging(level="INFO")
 
-client = Client(env="key.env")
+client = Client(env="../key.env")
 
 # Robot initialization
 cad = CAD.from_url(url, client=client, max_depth=0)
